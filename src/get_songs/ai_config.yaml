@@ -1,0 +1,37 @@
+# Google Gemini API key is now loaded from the .env file (GOOGLE_API_KEY).
+model: "gemini-2.5-flash-lite" # "your-preferred-gemini-model-here"
+
+prompts:
+  album: |
+    Generate a YAML file for an album based on the following description: {prompt}
+
+    The YAML should follow this exact structure:
+    album: "Album Name"
+    artist: "Artist Name"
+    year: 2023
+    genre: "Genre"
+    label: "Label"
+    cover_url: "https://example.com/cover.jpg"
+    playlist_url: "https://youtube.com/playlist"
+    tracks:
+      - "Track 1"
+      - "Track 2"
+      - ...
+
+    Please provide only the YAML content, no additional text.
+
+  playlist: |
+    Generate a YAML file for a playlist based on the following description: {prompt}
+
+    The YAML should be a list of tracks in this format:
+    - artist: "Artist Name"
+      title: "Song Title"
+      url: "https://youtube.com/watch?v=..."
+      album: "Album Name"
+      genre: "Genre"
+      year: 2023
+
+    - artist: "Another Artist"
+      ...
+
+    Please provide only the YAML content, no additional text.

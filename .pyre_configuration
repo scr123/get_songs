@@ -1,0 +1,9 @@
+{
+  "source_directories": [
+    "src"
+  ],
+  "strict": true,
+  "python_version": "3.11",
+  "ignore_all_errors": []
+}
+

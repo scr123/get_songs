@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "get-songs"
+version = "0.1.0"
+description = "A CLI tool for downloading audio with ID3 metadata embedding and AI-powered YAML generation"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "Sean Crutchlow"}]
+dependencies = [
+  "yt-dlp>=2024.3",
+  "requests>=2.31",
+  "PyYAML>=6.0",
+  "jsonschema>=4.21",
+  "mutagen>=1.47",
+  "Pillow>=10.2",
+  "rapidfuzz>=3.6",
+  "google-generativeai",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.0",
+  "pytest-asyncio>=0.21",
+]
+
+[project.scripts]
+get-songs = "get_songs.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+addopts = "-v --tb=short"
+
+[tool.pyre]
+source_directories = ["src"]
+strict = true
+python_version = "3.11"
+
